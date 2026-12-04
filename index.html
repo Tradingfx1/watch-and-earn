@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WATCH & EARN</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#0b1020;color:white}
+header{background:#121b32;padding:20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263451}
+.logo{font-size:23px;font-weight:bold;color:#20db91}
+.container{max-width:1100px;margin:auto;padding:22px 16px}
+.hero{background:linear-gradient(120deg,#153e43,#172849);padding:30px;border-radius:15px;margin-bottom:22px}
+.hero h1{font-size:28px;margin-bottom:12px}
+.hero p{color:#c5d5e8;line-height:1.6}
+nav{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0}
+nav button{background:#1d2a43;color:white;border:0;padding:12px 15px;border-radius:7px;cursor:pointer}
+nav button.active{background:#20db91;color:#07150f}
+.page{display:none}
+.page.active{display:block}
+.card{background:#151f36;border:1px solid #283651;padding:21px;border-radius:12px;margin-bottom:15px}
+.card h3{color:#aebbd0;font-size:14px;margin-bottom:12px}
+.balance{font-size:38px;color:#20db91;font-weight:bold}
+.section-title{margin:25px 0 15px}
+.tasks{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.task{background:#151f36;border:1px solid #283651;border-radius:12px;padding:20px}
+.task p{color:#afbdd1;margin:12px 0;line-height:1.5}
+button.action{background:#20db91;color:#07150f;border:0;padding:12px 18px;border-radius:7px;font-weight:bold;cursor:pointer}
+input{width:100%;padding:13px;margin:10px 0;background:#0b1020;border:1px solid #34445f;color:white;border-radius:7px}
+.notice{background:#302b19;border:1px solid #76632b;color:#f3d98c;padding:14px;border-radius:8px;margin:15px 0;line-height:1.5}
+.muted{color:#aebbd0;line-height:1.6}
+footer{text-align:center;padding:30px;color:#91a0b8}
+@media(max-width:650px){.tasks{grid-template-columns:1fr}.hero h1{font-size:23px}nav button{flex:1}}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">WATCH & EARN</div>
+<div style="color:#20db91;font-weight:bold">MEMBER DASHBOARD</div>
+</header>
+
+<div class="container">
+
+<div class="hero">
+<h1>Welcome to WATCH & EARN</h1>
+<p>Watch videos, complete tasks and manage your rewards.</p>
+</div>
+
+<nav>
+<button class="active" onclick="showPage('home',this)">Home</button>
+<button onclick="showPage('videos',this)">Watch Videos</button>
+<button onclick="showPage('balance',this)">My Balance</button>
+<button onclick="showPage('withdraw',this)">Withdraw</button>
+<button onclick="showPage('referrals',this)">Referrals</button>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="page active">
+<div class="card">
+<h3>MY BALANCE</h3>
+<div class="balance" id="homeBalance">0</div>
+<p class="muted">Your current account balance</p>
+</div>
+
+<div class="card">
+<h2>Start Watching</h2>
+<p class="muted" style="margin:12px 0">Explore available video tasks and opportunities.</p>
+<button class="action" onclick="showPage('videos')">Explore Videos</button>
+</div>
+
+<div class="card">
+<h2>Manage Your Account</h2>
+<p class="muted" style="margin:12px 0">View your balance or submit a withdrawal request.</p>
+<button class="action" onclick="showPage('withdraw')">Withdraw</button>
+</div>
+</div>
+
+<!-- VIDEOS -->
+<div id="videos" class="page">
+<h2 class="section-title">Available Videos</h2>
+
+<div class="notice">
+Video tasks will be connected to the verified video provider and reward system during backend development. These examples do not generate earnings.
+</div>
+
+<div class="tasks">
+<div class="task">
+<h3>Video Task 01</h3>
+<p>Watch an introductory video.</p>
+<button class="action" onclick="watchVideo(1)">View Task</button>
+</div>
+
+<div class="task">
+<h3>Video Task 02</h3>
+<p>Explore an entertainment video.</p>
+<button class="action" onclick="watchVideo(2)">View Task</button>
+</div>
+
+<div class="task">
+<h3>Video Task 03</h3>
+<p>Explore an educational video.</p>
+<button class="action" onclick="watchVideo(3)">View Task</button>
+</div>
+
+<div class="task">
+<h3>Video Task 04</h3>
+<p>Explore a promotional video.</p>
+<button class="action" onclick="watchVideo(4)">View Task</button>
+</div>
+</div>
+</div>
+
+<!-- BALANCE -->
+<div id="balance" class="page">
+<h2 class="section-title">My Balance</h2>
+<div class="card">
+<h3>AVAILABLE BALANCE</h3>
+<div class="balance" id="balanceNumber">0</div>
+<p class="muted">Numbers only. Your balance will be retrieved from the secure account database.</p>
+</div>
+</div>
+
+<!-- WITHDRAW -->
+<div id="withdraw" class="page">
+<h2 class="section-title">Withdraw Funds</h2>
+<div class="card">
+<h3>Available Balance</h3>
+<div class="balance" id="withdrawBalance">0</div>
+</div>
+
+<div class="card">
+<h2>Withdrawal Request</h2>
+<p class="muted">Submit your withdrawal details for processing.</p>
+
+<input id="withdrawAmount" type="number" min="1" placeholder="Enter withdrawal amount">
+<input id="phoneNumber" type="tel" placeholder="M-Pesa phone number">
+
+<button class="action" onclick="requestWithdrawal()">Submit Request</button>
+
+<p id="withdrawMessage" class="muted" style="margin-top:15px"></p>
+</div>
+
+<div class="notice">
+Withdrawal requests are not processed until secure backend and payment verification are connected.
+</div>
+</div>
+
+<!-- REFERRALS -->
+<div id="referrals" class="page">
+<h2 class="section-title">Referral Programme</h2>
+<div class="card">
+<h3>YOUR REFERRAL CODE</h3>
+<div class="balance" id="referralCode">WAE001</div>
+<button class="action" onclick="copyReferral()" style="margin-top:15px">Copy Referral Code</button>
+</div>
+
+<div class="card">
+<h2>Invite Friends</h2>
+<p class="muted">Share your referral code with friends. Referral tracking and rewards will be activated after backend integration.</p>
+</div>
+</div>
+
+</div>
+
+<footer>
+WATCH & EARN © 2026
+</footer>
+
+<script>
+/* Temporary display values.
+   Production values must come from a secure backend. */
+
+const account = {
+  balance: 0,
+  referralCode: "WAE001"
+};
+
+function updateBalance(){
+  document.getElementById("homeBalance").textContent=account.balance;
+  document.getElementById("balanceNumber").textContent=account.balance;
+  document.getElementById("withdrawBalance").textContent=account.balance;
+}
+
+function showPage(id,button){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+  if(button) button.classList.add("active");
+
+  updateBalance();
+}
+
+function watchVideo(id){
+  alert("Video task "+id+" will be available after video provider integration.");
+}
+
+function requestWithdrawal(){
+  const amount=Number(document.getElementById("withdrawAmount").value);
+  const phone=document.getElementById("phoneNumber").value.trim();
+  const message=document.getElementById("withdrawMessage");
+
+  if(!amount || amount<=0 || !phone){
+    message.textContent="Please enter a valid amount and M-Pesa number.";
+    return;
+  }
+
+  if(amount>account.balance){
+    message.textContent="Insufficient available balance.";
+    return;
+  }
+
+  message.textContent="Withdrawal submission is not yet connected to the secure payment server. No funds have been deducted.";
+}
+
+function copyReferral(){
+  const code=account.referralCode;
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(code).then(()=>{
+      alert("Referral code copied!");
+    }).catch(()=>{
+      alert("Your referral code is "+code);
+    });
+  }else{
+    alert("Your referral code is "+code);
+  }
+}
+
+updateBalance();
+</script>
+
+</body>
+</html>
