@@ -101,20 +101,30 @@ footer{text-align:center;padding:30px;color:#91a0b8}
 <h3>AVAILABLE BALANCE</h3>
 <div class="balance" id="balanceNumber">0</div>
 <p class="muted">Numbers only. Your balance will be retrieved from the secure account database.</p>
-</div>
-</div>
-
-<!-- WITHDRAW -->
-<div id="withdraw" class="page">
-<h2 class="section-title">Withdraw Funds</h2>
-<div class="card">
-<h3>Available Balance</h3>
-<div class="balance" id="withdrawBalance">0</div>
-</div>
 
 <div class="card">
 <h2>Withdrawal Request</h2>
-<p class="muted">Submit your withdrawal details for processing.</p>
+<p class="muted">Enter your withdrawal details.</p>
+
+<input
+  id="withdrawAmount"
+  type="number"
+  min="1"
+  placeholder="Enter withdrawal amount"
+>
+
+<input
+  id="phoneNumber"
+  type="tel"
+  placeholder="Enter M-Pesa number (07XXXXXXXX)"
+>
+
+</div>
+
+<div class="notice">
+Withdrawal feature coming soon.
+</div>
+
 
 <input id="withdrawAmount" type="number" min="1" placeholder="Enter withdrawal amount">
 <input id="phoneNumber" type="tel" placeholder="M-Pesa phone number">
